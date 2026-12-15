@@ -9,4 +9,6 @@ export interface Package {
   images?: string[]; // O "?" previne erros nos pacotes que têm apenas uma imagem
   location: string;
   features: string[];
+  isFixedTotal?: boolean;
+  capacity?: string;
 }

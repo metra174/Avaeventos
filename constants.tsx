@@ -110,7 +110,7 @@ export const PACKAGES: Package[] = [
   {
     id: 'buffet',
     name: 'PACOTE BUFFET',
-    price: '25.000,00',
+    price: '35.000,00',
     currency: 'AKZ',
     color: 'bg-amber-50',
     tagline: 'Gastronomia & Banquete',
@@ -124,6 +124,34 @@ export const PACKAGES: Package[] = [
       'Rodízio ou boi no espeto',
       'Cubas',
       'Louça de apoio ao buffet frio'
+    ]
+  },
+  {
+    id: 'experiencia-premium',
+    name: 'PACOTE EXPERIÊNCIA PREMIUM',
+    price: '55.000,00',
+    currency: 'AKZ',
+    color: 'bg-amber-50',
+    tagline: 'Experiência Completa & Luxo',
+    image: 'https://i.imgur.com/wY7xj4F.png',
+    images: [
+      'https://i.imgur.com/wY7xj4F.png',
+      'https://i.imgur.com/51XbGRs.png',
+      'https://i.imgur.com/U1FRqX5.png'
+    ],
+    location: 'Projeto do Nando, por detrás do Banco BIC',
+    features: [
+      'Salão',
+      'Decoração',
+      'Buffet',
+      'Música',
+      'DJ',
+      'Iluminação',
+      'Fogo de artifício',
+      'Suíte para os noivos',
+      'Estacionamento',
+      'Welcome drink durante 2 horas',
+      'Bar de cocktails durante 5 horas'
     ]
   },
   {
@@ -142,6 +170,52 @@ export const PACKAGES: Package[] = [
       'Opção com Decoração, Buffet & Bebidas: + 65.000,00 AKZ por pessoa'
     ]
   }
+];
+
+export const PACOTE_SALAO_PACKAGE: Package = {
+  id: 'pacote-salao',
+  name: 'PACOTE SALÃO',
+  price: '5.500.000,00',
+  currency: 'AKZ',
+  color: 'bg-amber-50',
+  tagline: 'Valor Total do Pacote • Até 200 Convidados',
+  image: 'https://i.imgur.com/ukMjTPt.png',
+  location: 'Benfica – Rua da Oficina da Bosch',
+  isFixedTotal: true,
+  capacity: 'Até 200 convidados',
+  features: [
+    'Salão',
+    'Decoração',
+    'Música',
+    'DJ',
+    'Luzes',
+    'Cozinha',
+    'Suíte para os noivos',
+    '8 garçons',
+    'Vinil de 5/5',
+    'Bar externo',
+    'Decoração do tecto para 200 convidados'
+  ]
+};
+
+export const EXTRA_SERVICES = [
+  { name: "Decoração do carro da noiva, turismo", detail: "Sob consulta" },
+  { name: "Decoração do carro da noiva, jeep", detail: "Sob consulta" },
+  { name: "Serviços de Cocktail por pessoa", detail: "Sob consulta" },
+  { name: "Rodízio por pessoa", detail: "Sob consulta" },
+  { name: "Forragem de tecido", detail: "Sob consulta" },
+  { name: "Protocolo", detail: "De acordo com o número de lugares (Sob consulta)" },
+  { name: "Segurança", detail: "Sob consulta" },
+  { name: "Tochas de fogo de artifício", detail: "Incluindo corte do bolo e entradas especiais (Sob consulta)" },
+  { name: "Máquinas de fumo", detail: "Sob consulta" },
+  { name: "Pista em vinil", detail: "Sob consulta" },
+  { name: "Cenários de fotos diferenciados", detail: "Sob consulta" },
+  { name: "Cartões de mesa", detail: "De acordo com o número de lugares (Sob consulta)" },
+  { name: "Iluminação ambiente para todo o espaço", detail: "Sob consulta" },
+  { name: "Área lounge", detail: "Sob consulta" },
+  { name: "Pista luminosa", detail: "Sob consulta" },
+  { name: "Flores artificiais no teto", detail: "Sob consulta" },
+  { name: "Folhagem natural no teto", detail: "Sob consulta" }
 ];
 
 export const HERO_IMAGES = [

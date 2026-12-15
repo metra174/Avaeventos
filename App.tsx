@@ -5,10 +5,13 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Gallery from './components/Gallery';
 import Packages from './components/Packages';
+import SalaoSection from './components/SalaoSection';
 import ExtraServices from './components/ExtraServices';
 import CheckoutModal from './components/CheckoutModal';
 import Footer from './components/Footer';
 import WelcomeSplash from './components/WelcomeSplash';
+import RevealOnScroll from './components/RevealOnScroll';
+import LuxuryImage from './components/LuxuryImage';
 import { Package } from './types';
 import { ANGOLA_PROVINCES } from './constants';
 
@@ -22,6 +25,7 @@ const App: React.FC = () => {
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   
   const [inquirySent, setInquirySent] = useState(false);
+  const [isInquiryLoading, setIsInquiryLoading] = useState(false);
   const [inquiryData, setInquiryData] = useState({ 
     name: '', 
     phone: '', 
@@ -56,6 +60,8 @@ const App: React.FC = () => {
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isInquiryLoading) return;
+    setIsInquiryLoading(true);
     
     const text = `Olá Avaeventos! Tenho uma dúvida sobre um evento:
     
@@ -67,13 +73,15 @@ const App: React.FC = () => {
 ${inquiryData.message}`;
 
     const encodedText = encodeURIComponent(text);
-    window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
-    
-    setInquirySent(true);
-    setTimeout(() => {
-      setInquirySent(false);
-      setInquiryData({ name: '', phone: '', location: 'Luanda', exactAddress: '', message: '' });
-    }, 5000);
+    window.setTimeout(() => {
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+      setIsInquiryLoading(false);
+      setInquirySent(true);
+      setTimeout(() => {
+        setInquirySent(false);
+        setInquiryData({ name: '', phone: '', location: 'Luanda', exactAddress: '', message: '' });
+      }, 5000);
+    }, 350);
   };
 
   const toggleTheme = () => setIsDarkMode(!isDarkMode);
@@ -148,6 +156,8 @@ ${inquiryData.message}`;
 
         <Packages onSelect={handlePackageSelect} isDarkMode={isDarkMode} isLargeText={isLargeText} />
 
+        <SalaoSection onSelect={handlePackageSelect} isDarkMode={isDarkMode} isLargeText={isLargeText} />
+
         <ExtraServices 
           isDarkMode={isDarkMode} 
           selectedExtras={selectedExtras}
@@ -156,6 +166,7 @@ ${inquiryData.message}`;
 
         <section id="duvidas" className="py-12 md:py-32 relative">
           <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+            <RevealOnScroll>
             <div className={`glass-panel p-6 sm:p-10 md:p-16 rounded-[2rem] md:rounded-[2.5rem] relative overflow-hidden transition-all duration-1000 ${isDarkMode ? 'border-white/10 shadow-2xl shadow-gold/5' : 'border-black/5 shadow-xl'}`}>
               <div className="text-center mb-8 md:mb-12">
                 <span className="text-gold uppercase tracking-[0.2em] md:tracking-[0.3em] font-bold text-[10px] md:text-xs mb-3 block">Central de Atendimento • Temporada de Junho 2026</span>
@@ -237,24 +248,35 @@ ${inquiryData.message}`;
                     ></textarea>
                   </div>
 
-                  <button type="submit" className="w-full bg-gold text-white py-5 md:py-7 rounded-2xl font-bold uppercase tracking-[0.2em] text-sm hover:bg-black transition-all duration-700 shadow-xl active:scale-95 flex items-center justify-center gap-3">
-                    Falar com Consultor Agora
+                  <button type="submit" disabled={isInquiryLoading} className="w-full bg-gold text-white py-5 md:py-7 rounded-2xl font-bold uppercase tracking-[0.2em] text-sm hover:bg-black transition-all duration-300 shadow-xl active:scale-95 disabled:opacity-75 flex items-center justify-center gap-3 cursor-pointer">
+                    {isInquiryLoading ? (
+                      <>
+                        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                        A abrir WhatsApp...
+                      </>
+                    ) : (
+                      'Falar com Consultor Agora'
+                    )}
                   </button>
                 </form>
               )}
             </div>
+            </RevealOnScroll>
           </div>
         </section>
 
         <section id="orcamento" className="py-24 md:py-56 relative overflow-hidden">
           <div className="absolute inset-0 z-0">
-             <img 
-               src="https://i.imgur.com/scHAorL.png" 
+             <LuxuryImage
+               src="https://i.imgur.com/scHAorL.png"
+               alt="Decoração Avaeventos"
+               isDarkMode={isDarkMode}
+               fallbackTitle="Avaeventos"
                className={`w-full h-full object-cover transition-all duration-1000 transform scale-110 ${isDarkMode ? 'opacity-[0.3]' : 'opacity-[0.2]'} blur-[2px]`} 
              />
-             <div className={`absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-current transition-colors duration-1000 ${isDarkMode ? 'text-[#080808]' : 'text-[#FDFBF7]'}`}></div>
+             <div className={`absolute inset-0 z-10 bg-gradient-to-b from-transparent via-transparent to-current transition-colors duration-1000 ${isDarkMode ? 'text-[#080808]' : 'text-[#FDFBF7]'}`}></div>
           </div>
-          <div className="container mx-auto px-6 relative z-10 text-center">
+          <RevealOnScroll className="container mx-auto px-6 relative z-10 text-center">
             <h2 className={`text-5xl md:text-9xl font-bold mb-8 md:mb-14 leading-tight ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
               Seu momento, <br />
               <span className="italic font-serif text-gold">nossa arte</span>
@@ -262,18 +284,18 @@ ${inquiryData.message}`;
             <div className="flex flex-col md:flex-row gap-5 md:gap-8 justify-center items-center">
               <a 
                 href={`https://wa.me/${whatsappNumber}`} 
-                className="w-full md:w-auto bg-gold text-white px-12 md:px-16 py-5 md:py-7 rounded-full text-lg md:text-xl font-bold hover:bg-white hover:text-gold transition-all duration-700 shadow-2xl active:scale-95"
+                className="w-full md:w-auto bg-gold text-white px-12 md:px-16 py-5 md:py-7 rounded-full text-lg md:text-xl font-bold hover:bg-white hover:text-gold transition-all duration-500 shadow-2xl active:scale-95"
               >
                 Orçamento WhatsApp
               </a>
               <a 
                 href="#pacotes" 
-                className="w-full md:w-auto glass-panel px-12 md:px-16 py-5 md:py-7 rounded-full text-lg md:text-xl font-bold hover:bg-gold/10 transition-all duration-700 backdrop-blur-3xl"
+                className="w-full md:w-auto glass-panel px-12 md:px-16 py-5 md:py-7 rounded-full text-lg md:text-xl font-bold hover:bg-gold/10 transition-all duration-500 backdrop-blur-3xl"
               >
                 Ver Pacotes
               </a>
             </div>
-          </div>
+          </RevealOnScroll>
         </section>
       </main>
 
@@ -286,6 +308,7 @@ ${inquiryData.message}`;
         isDarkMode={isDarkMode}
         isLargeText={isLargeText}
         selectedExtras={selectedExtras}
+        onToggleExtra={toggleExtra}
         initialGuests={selectedGuests}
       />
       

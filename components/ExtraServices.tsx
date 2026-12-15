@@ -1,31 +1,12 @@
-
 import React from 'react';
+import { EXTRA_SERVICES } from '../constants';
+import RevealOnScroll from './RevealOnScroll';
 
 interface ExtraServicesProps {
   isDarkMode: boolean;
   selectedExtras: string[];
   onToggleExtra: (name: string) => void;
 }
-
-const EXTRA_SERVICES = [
-  { name: "Decoração do carro da noiva, turismo", detail: "Sob consulta" },
-  { name: "Decoração do carro da noiva, jeep", detail: "Sob consulta" },
-  { name: "Serviços de Cocktail por pessoa", detail: "Sob consulta" },
-  { name: "Rodízio por pessoa", detail: "Sob consulta" },
-  { name: "Forragem de tecido", detail: "Sob consulta" },
-  { name: "Protocolo", detail: "De acordo com o número de lugares (Sob consulta)" },
-  { name: "Segurança", detail: "Sob consulta" },
-  { name: "Tochas de fogo de artifício", detail: "Incluindo corte do bolo e entradas especiais (Sob consulta)" },
-  { name: "Máquinas de fumo", detail: "Sob consulta" },
-  { name: "Pista em vinil", detail: "Sob consulta" },
-  { name: "Cenários de fotos diferenciados", detail: "Sob consulta" },
-  { name: "Cartões de mesa", detail: "De acordo com o número de lugares (Sob consulta)" },
-  { name: "Iluminação ambiente para todo o espaço", detail: "Sob consulta" },
-  { name: "Área lounge", detail: "Sob consulta" },
-  { name: "Pista luminosa", detail: "Sob consulta" },
-  { name: "Flores artificiais no teto", detail: "Sob consulta" },
-  { name: "Folhagem natural no teto", detail: "Sob consulta" }
-];
 
 const ExtraServices: React.FC<ExtraServicesProps> = ({ isDarkMode, selectedExtras, onToggleExtra }) => {
   const whatsappNumber = "244948757808";
@@ -38,15 +19,15 @@ const ExtraServices: React.FC<ExtraServicesProps> = ({ isDarkMode, selectedExtra
   return (
     <section id="extras" className="py-20 md:py-32 relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16 md:mb-24 animate-reveal">
+        <RevealOnScroll className="text-center mb-16 md:mb-24">
           <span className="text-gold uppercase tracking-[0.3em] font-bold mb-4 block text-xs">AVAEVENTOS.S</span>
-          <h2 className={`text-4xl md:text-7xl font-bold mb-6 transition-colors duration-1000 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
+          <h2 className={`text-4xl md:text-7xl font-bold mb-6 transition-colors duration-700 ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
             Serviços <span className="italic font-serif text-gold">Extras</span>
           </h2>
           <p className={`max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed ${isDarkMode ? 'text-gray-400' : 'text-gray-500'}`}>
             Personalize sua celebração com nossos serviços exclusivos de alta gama.
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {EXTRA_SERVICES.map((service, index) => {

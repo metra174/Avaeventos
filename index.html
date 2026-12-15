@@ -102,31 +102,55 @@
         }
 
         @keyframes float {
-          0% { transform: translate(0, 0) scale(1); }
-          33% { transform: translate(30px, -40px) scale(1.05); }
-          66% { transform: translate(-30px, 20px) scale(0.95); }
-          100% { transform: translate(0, 0) scale(1); }
+          0% { transform: translate3d(0, 0, 0) scale(1); }
+          33% { transform: translate3d(24px, -30px, 0) scale(1.04); }
+          66% { transform: translate3d(-24px, 18px, 0) scale(0.96); }
+          100% { transform: translate3d(0, 0, 0) scale(1); }
         }
         .animate-float {
           animation: float 25s ease-in-out infinite;
+          will-change: transform;
         }
 
         @keyframes reveal {
-          from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
-          to { opacity: 1; transform: translateY(0); filter: blur(0); }
+          from { opacity: 0; transform: translate3d(0, 24px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         .animate-reveal {
-          animation: reveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation: reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        .stagger-1 { animation-delay: 0.2s; }
-        .stagger-2 { animation-delay: 0.4s; }
-        .stagger-3 { animation-delay: 0.6s; }
+        .stagger-1 { animation-delay: 0.15s; }
+        .stagger-2 { animation-delay: 0.3s; }
+        .stagger-3 { animation-delay: 0.45s; }
+
+        @keyframes shimmerSweep {
+          0% { transform: translate3d(-100%, 0, 0); }
+          100% { transform: translate3d(100%, 0, 0); }
+        }
+        .skeleton-shimmer {
+          position: relative;
+          overflow: hidden;
+        }
+        .skeleton-shimmer::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(197, 160, 89, 0.14) 50%,
+            transparent 100%
+          );
+          transform: translate3d(-100%, 0, 0);
+          animation: shimmerSweep 1.6s ease-in-out infinite;
+          will-change: transform;
+        }
 
         .ethereal-glow {
             position: absolute;
             border-radius: 50%;
-            filter: blur(120px);
+            filter: blur(110px);
             pointer-events: none;
             z-index: -1;
         }
@@ -142,10 +166,9 @@
             background-image: url('https://i.imgur.com/HLBViFX.png');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
             background-repeat: no-repeat;
             opacity: 0.12;
-            transition: opacity 1.5s ease;
+            transition: opacity 1.2s ease;
         }
 
         .dark .site-background {
@@ -155,8 +178,8 @@
 
         /* Continuous Luxury Marquee Animation */
         @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
         }
         .luxury-marquee {
           display: flex;
@@ -171,7 +194,8 @@
           align-items: center;
           justify-content: space-around;
           min-width: 100%;
-          animation: marquee 30s linear infinite;
+          animation: marquee 32s linear infinite;
+          will-change: transform;
         }
         .luxury-marquee:hover .luxury-marquee-content {
           animation-play-state: paused;
@@ -179,16 +203,36 @@
 
         /* Lightbox modal animation */
         @keyframes scaleIn {
-          from { opacity: 0; transform: scale(0.95); }
+          from { opacity: 0; transform: scale(0.96); }
           to { opacity: 1; transform: scale(1); }
         }
         .animate-scale-in {
-          animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        @media (prefers-reduced-motion: reduce) {
+          html, body {
+            scroll-behavior: auto !important;
+          }
+          .animate-float,
+          .animate-reveal,
+          .animate-scale-in,
+          .luxury-marquee-content,
+          .skeleton-shimmer::after,
+          .animate-pulse,
+          .animate-ping {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+          }
+          * {
+            transition-duration: 0.01ms !important;
+          }
+        }
     </style>
 <script type="importmap">
 {

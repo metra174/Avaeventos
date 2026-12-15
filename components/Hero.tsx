@@ -1,6 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { HERO_IMAGES } from '../constants';
+import LuxuryImage from './LuxuryImage';
 
 interface HeroProps {
   isDarkMode: boolean;
@@ -21,22 +22,28 @@ const Hero: React.FC<HeroProps> = ({ isDarkMode }) => {
       {/* Dynamic Background Visual Carousel */}
       <div className="absolute inset-0 z-0">
         {HERO_IMAGES.map((img, index) => (
-          <img 
+          <div
             key={img}
-            src={img} 
-            alt={`Evento de Luxo Avaeventos ${index + 1}`} 
-            decoding="async"
-            loading={index === 0 ? "eager" : "lazy"}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-              index === activeImageIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
+              index === activeImageIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
-            style={{ transition: 'opacity 1.5s ease-in-out, transform 8s ease' }}
-          />
+          >
+            <LuxuryImage
+              src={img}
+              alt={`Evento de Luxo Avaeventos ${index + 1}`}
+              loading={index === 0 ? "eager" : "lazy"}
+              isDarkMode={isDarkMode}
+              fallbackTitle="Avaeventos"
+              className={`w-full h-full object-cover transition-transform duration-[8000ms] ease-out ${
+                index === activeImageIndex ? 'scale-100' : 'scale-105'
+              }`}
+            />
+          </div>
         ))}
         {/* Gradients and Overlays */}
-        <div className={`absolute inset-0 bg-gradient-to-br transition-colors duration-1000 ${isDarkMode ? 'from-black/75 via-black/45 to-black/85' : 'from-white/75 via-transparent to-white/60'}`}></div>
-        <div className="absolute inset-0 bg-black/5 backdrop-blur-[1px]"></div>
-        <div className={`absolute inset-0 bg-gradient-to-t transition-colors duration-1000 ${isDarkMode ? 'from-[#080808]' : 'from-[#FDFBF7]'} via-transparent to-transparent`}></div>
+        <div className={`absolute inset-0 z-10 bg-gradient-to-br transition-colors duration-1000 ${isDarkMode ? 'from-black/75 via-black/45 to-black/85' : 'from-white/75 via-transparent to-white/60'}`}></div>
+        <div className="absolute inset-0 z-10 bg-black/5 backdrop-blur-[1px]"></div>
+        <div className={`absolute inset-0 z-10 bg-gradient-to-t transition-colors duration-1000 ${isDarkMode ? 'from-[#080808]' : 'from-[#FDFBF7]'} via-transparent to-transparent`}></div>
         
         {/* Carousel Indicators */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-20">
@@ -69,18 +76,24 @@ const Hero: React.FC<HeroProps> = ({ isDarkMode }) => {
           Cuidamos de cada detalhe para que seu evento seja um reflexo impecável da sua história, envolto em puro luxo.
         </p>
         
-        <div className="flex flex-col sm:flex-row gap-4 md:gap-5 justify-center items-center opacity-0 animate-reveal stagger-3">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4 md:gap-5 justify-center items-center opacity-0 animate-reveal stagger-3">
           <a 
             href="#pacotes" 
-            className="w-full sm:w-auto bg-gold text-white px-8 md:px-14 py-4 md:py-6 rounded-full text-base md:text-lg font-bold hover:bg-black transition-all duration-700 transform hover:scale-105 shadow-xl text-center active:scale-95"
+            className="w-full sm:w-auto bg-gold text-white px-8 md:px-12 py-4 md:py-6 rounded-full text-base md:text-lg font-bold hover:bg-black transition-all duration-700 transform hover:scale-105 shadow-xl text-center active:scale-95 whitespace-nowrap"
           >
             Explorar Pacotes Exclusivos
           </a>
           <a 
             href="#galeria" 
-            className="w-full sm:w-auto glass-panel px-8 md:px-14 py-4 md:py-6 rounded-full text-base md:text-lg font-bold hover:bg-gold hover:text-white transition-all duration-700 text-center border-gold/30 active:scale-95"
+            className="w-full sm:w-auto glass-panel px-8 md:px-12 py-4 md:py-6 rounded-full text-base md:text-lg font-bold hover:bg-gold hover:text-white transition-all duration-700 text-center border-gold/30 active:scale-95 whitespace-nowrap"
           >
             Ver Portfólio
+          </a>
+          <a 
+            href="#extras" 
+            className="w-full sm:w-auto glass-panel px-8 md:px-12 py-4 md:py-6 rounded-full text-base md:text-lg font-bold hover:bg-gold hover:text-white transition-all duration-700 text-center border-gold/30 active:scale-95 whitespace-nowrap"
+          >
+            Serviços Extras
           </a>
         </div>
       </div>
